@@ -11,10 +11,28 @@
     <meta name="keywords" content="ゲーム,シューティング,自作ゲーム,JavaScript">
 
     <style>
-        body { background: #000; margin: 0; overflow: hidden; user-select: none; /* テキスト選択禁止 */
-            -webkit-user-select: none;}
-        canvas { display: block;width: 100vw; height: auto; /* 画面横幅いっぱい */
-            max-height: 100vh; margin: 0 auto; background: #000; }
+        body { margin: 0;
+        padding: 0;
+        background-color: #000;
+        /* 画面をスクロールさせない */
+        overflow: hidden;
+        /* 上下左右の中央に配置するための設定 */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;}
+        canvas { /* 縦か横、どちらか短い方に合わせて最大サイズにする */
+        max-width: 100%;
+        max-height: 100%;
+        /* 縦横比（アスペクト比）を1:1に固定する */
+        aspect-ratio: 1 / 1;
+        
+        /* 【重要】ドット絵をクッキリさせる（ぼやけ防止） */
+        image-rendering: pixelated; 
+        image-rendering: crisp-edges;
+        
+        /* 見た目の枠線（お好みで） */
+        border: 2px solid #333;}
 
          /* --- 仮想コントローラーのCSS --- */
         #controller {
@@ -50,6 +68,12 @@
         /* タップされた時の色 */
         .btn:active {
             background: rgba(255, 255, 255, 0.6);
+
+            /* ボタンがキャンバスに被らないように調整（PCで見るとき用） */
+    #controller {
+        /* 前回の設定... */
+        z-index: 10; /* ゲーム画面より手前に */
+    }
         }   
     </style>
 <body>
