@@ -369,3 +369,36 @@ window.onload = function () {
         key[e.keyCode] = false;
     });
 
+    const btnUp    = document.getElementById('btn-up');
+    const btnDown  = document.getElementById('btn-down');
+    const btnLeft  = document.getElementById('btn-left');
+    const btnRight = document.getElementById('btn-right');
+    const btnShot  = document.getElementById('btn-shot');
+
+    // 2. タップイベントの登録関数（ON/OFFの共通処理）
+    function setupVirtualBtn(element, keyCode) {
+        // 画面に触れた時（ON）
+        element.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // ブラウザのスクロール等を防ぐ
+            key[keyCode] = true;
+            if (!gameStart) startAction(); // 開始前なら開始
+        });
+        // 指が離れた時（OFF）
+        element.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            key[keyCode] = false;
+        });
+        // 指がボタンの外にズレた時（OFF）
+        element.addEventListener('touchcancel', (e) => {
+            e.preventDefault();
+            key[keyCode] = false;
+        });
+    }
+
+    // 3. 各ボタンにキーコード（PCと同じもの）を割り当てる
+    setupVirtualBtn(btnUp,    38); // 上
+    setupVirtualBtn(btnDown,  40); // 下
+    setupVirtualBtn(btnLeft,  37); // 左
+    setupVirtualBtn(btnRight, 39); // 右
+    setupVirtualBtn(btnShot,  32); // スペース
+
